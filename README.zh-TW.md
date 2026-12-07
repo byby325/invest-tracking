@@ -1,10 +1,10 @@
-# invest-evolve（投資進化）
+# invest-tracking（投資觀點追蹤）
 
 [English](README.md)
 
 把你固定在聽的投資節目說過的話記下來，到期對答案，看誰說得準，也看自己的交易有沒有進步。這是一個 Claude Code plugin：三個 skill 加一支命令列小工具。
 
-節目聽了很多，最後記得的通常只有說中的那幾次。invest-evolve 改用兩個檔案把事情記清楚：
+節目聽了很多，最後記得的通常只有說中的那幾次。invest-tracking 改用兩個檔案把事情記清楚：
 
 - **觀點追蹤**：來源每說一句可以驗證的話，就記一筆，寫明哪一天、用什麼數據對答案。到期後填上結果和證據來源。
 - **交易日誌**：你自己的每筆交易，記下理由、依據哪個來源、什麼情況代表看錯。到期回頭檢討。
@@ -24,25 +24,25 @@
 不用安裝、不用轉錄，只要 Python 3.9 以上：
 
 ```bash
-git clone https://github.com/byby325/invest-evolve && cd invest-evolve
+git clone https://github.com/byby325/invest-tracking && cd invest-tracking
 ```
 
 ```bash
-INVEST_EVOLVE_HOME=examples/demo-home python3 scripts/invest.py ledger scorecard
+INVEST_TRACKING_HOME=examples/demo-home python3 scripts/invest.py ledger scorecard
 ```
 
 ```bash
-INVEST_EVOLVE_HOME=examples/demo-home python3 scripts/invest.py ledger due --today 2027-01-05
+INVEST_TRACKING_HOME=examples/demo-home python3 scripts/invest.py ledger due --today 2027-01-05
 ```
 
 ## 安裝成 Claude Code plugin
 
 ```bash
-claude plugin marketplace add byby325/invest-evolve
+claude plugin marketplace add byby325/invest-tracking
 ```
 
 ```bash
-claude plugin install invest-evolve@invest-evolve
+claude plugin install invest-tracking@invest-tracking
 ```
 
 裝好後跟 Claude 說你在聽哪些節目（「把這個 podcast 加進來源：…」）。工具本身不內建任何來源。
@@ -55,7 +55,7 @@ claude plugin install invest-evolve@invest-evolve
 
 ## 來源
 
-來源是 `~/.invest-evolve/config.json` 裡的一筆設定（範例見 [`config.example.json`](config.example.json)）：
+來源是 `~/.invest-tracking/config.json` 裡的一筆設定（範例見 [`config.example.json`](config.example.json)）：
 
 - **Podcast**：任何 RSS feed。
 - **YouTube 頻道**：頻道的 `videos.xml` feed，音檔透過 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 取得。
@@ -83,7 +83,7 @@ claude plugin install invest-evolve@invest-evolve
 交易日誌透過你設定的指令讀取交易，工具不會寫入任何券商帳戶。最簡單的做法是匯出 CSV：
 
 ```json
-"trades_cmd": "python3 ~/path/to/invest-evolve/scripts/csv_adapter.py trades ~/trades.csv"
+"trades_cmd": "python3 ~/path/to/invest-tracking/scripts/csv_adapter.py trades ~/trades.csv"
 ```
 
 欄位：`date, symbol, action, quantity, price`（選填 `id, name, market`）。任何會印出 `{"trades": [...]}` 的腳本都可以；`holdings_cmd` 是目前持股的對應設定。
@@ -108,7 +108,7 @@ Exit code 3：逐字稿沒通過品質檢查。Exit code 4：某個 feed 抓不�
 
 ## 資料放在哪裡
 
-個人的東西全部放在 `~/.invest-evolve/`（或 `$INVEST_EVOLVE_HOME`），不在 plugin 裡，所以更新 plugin 不會動到：
+個人的東西全部放在 `~/.invest-tracking/`（或 `$INVEST_TRACKING_HOME`），不在 plugin 裡，所以更新 plugin 不會動到：
 
 | 內容 | 檔案 |
 |---|---|

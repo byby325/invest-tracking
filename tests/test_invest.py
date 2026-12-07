@@ -223,9 +223,9 @@ class Cli(unittest.TestCase):
                 "sources": {"gooaye": {"auto_transcribe": False}, "yu": None, "new": {"kind": "podcast", "feed": "u"}},
             }), encoding="utf-8")
             out = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/invest.py"), "config"],
-                                 env=dict(os.environ, INVEST_EVOLVE_HOME=d), capture_output=True, text=True, check=True)
+                                 env=dict(os.environ, INVEST_TRACKING_HOME=d), capture_output=True, text=True, check=True)
             cfg = json.loads(out.stdout)
-            self.assertEqual(cfg["INVEST_EVOLVE_HOME"], d)
+            self.assertEqual(cfg["INVEST_TRACKING_HOME"], d)
             self.assertFalse(cfg["sources"]["gooaye"]["auto_transcribe"])
             self.assertEqual(cfg["sources"]["gooaye"]["telegram"], "https://t.me/s/Gooaye")
             self.assertNotIn("yu", cfg["sources"])
@@ -237,7 +237,7 @@ class Cli(unittest.TestCase):
 
     def run_cli(self, home, *args):
         return subprocess.run([sys.executable, "-I", str(ROOT / "scripts/invest.py"), *args],
-                              env=dict(os.environ, INVEST_EVOLVE_HOME=str(home)), capture_output=True, text=True)
+                              env=dict(os.environ, INVEST_TRACKING_HOME=str(home)), capture_output=True, text=True)
 
     def test_a_fresh_install_has_no_sources(self):
         with tempfile.TemporaryDirectory() as d:
@@ -301,7 +301,7 @@ class Demo(unittest.TestCase):
 
     def test_scorecard_matches_the_table_in_the_readme(self):
         out = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/invest.py"), "ledger", "scorecard"],
-                             env=dict(os.environ, INVEST_EVOLVE_HOME=str(ROOT / "examples" / "demo-home")),
+                             env=dict(os.environ, INVEST_TRACKING_HOME=str(ROOT / "examples" / "demo-home")),
                              capture_output=True, text=True, check=True)
         by = json.loads(out.stdout)["by_source"]
         self.assertEqual({s: (c["resolved"], c["hit_rate"]) for s, c in by.items()},

@@ -38,7 +38,7 @@ If `invest.py sources` returns an empty list, nothing is configured yet: go to "
 
 ## Adding a source
 
-Sources live under `sources` in `$INVEST_EVOLVE_HOME/config.json` (path in `invest.py config`); adding one is a config entry, not code.
+Sources live under `sources` in `$INVEST_TRACKING_HOME/config.json` (path in `invest.py config`); adding one is a config entry, not code.
 
 - **Podcast**: `name`, `role` (`foundation` for the one source the user trusts as the frame, `view` for the rest; a setup without a foundation is fine), `kind: podcast`, `feed` (the RSS URL, findable through the iTunes search API), `id_pattern` (regex whose group 1 is the episode number, or `null` for a daily show keyed by date), `auto_transcribe`, and `language` when it differs from the config-wide `language`.
 - **YouTube channel**: `kind: youtube` with the channel's `videos.xml` feed. Needs `yt-dlp`.

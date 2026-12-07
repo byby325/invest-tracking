@@ -1,9 +1,9 @@
 {
-  "name": "invest-evolve",
+  "name": "invest-tracking",
   "version": "0.3.0",
   "description": "Track what the investment shows you follow actually said, settle each call when it comes due, and keep a journal of your own trades. 觀點追蹤＋交易日誌：把節目說過的話記下來，到期對答案。",
   "author": { "name": "Dilly Chen" },
   "license": "MIT",
   "keywords": ["investing", "podcast", "transcription", "scorecard", "trade-journal", "forecast-tracking"],
-  "repository": "https://github.com/byby325/invest-evolve"
+  "repository": "https://github.com/byby325/invest-tracking"
 }

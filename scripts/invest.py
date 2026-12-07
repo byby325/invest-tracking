@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""invest-evolve CLI: track what investment sources say, score it when it comes due, and
+"""invest-tracking CLI: track what investment sources say, score it when it comes due, and
 keep a journal of your own trades.
 
 Standard library only. Every subcommand prints JSON to stdout, so a skill can read the
@@ -19,10 +19,10 @@ result without scraping log text.
 ID is what `episodes` prints in `id`: an episode number for numbered shows (EP470 or 470),
 a date for daily shows (2026-12-04), a video id for YouTube.
 
-Config: $INVEST_EVOLVE_HOME/config.json (default ~/.invest-evolve). Keys are documented in
+Config: $INVEST_TRACKING_HOME/config.json (default ~/.invest-tracking). Keys are documented in
 config.example.json at the repo root. No sources are built in: add your own under `sources`,
 or switch on a bundled preset with `"presets": ["tw"]`. Everything the tool learns about a
-user (lessons, mishearing fixes, whisper prompts) lives in $INVEST_EVOLVE_HOME, never in the
+user (lessons, mishearing fixes, whisper prompts) lives in $INVEST_TRACKING_HOME, never in the
 plugin directory, so a plugin update cannot erase it.
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-HOME = Path(os.environ.get("INVEST_EVOLVE_HOME", Path.home() / ".invest-evolve")).expanduser()
+HOME = Path(os.environ.get("INVEST_TRACKING_HOME", Path.home() / ".invest-tracking")).expanduser()
 PRESETS = REPO / "presets"
 
 DEFAULTS = {
@@ -73,7 +73,7 @@ WHISPER_FLAVORS = {
     "mlx": {"cmd": ["mlx_whisper"], "model": "mlx-community/whisper-large-v3-turbo"},
     "openai": {"cmd": ["whisper"], "model": "turbo"},
 }
-UA = "Mozilla/5.0 (invest-evolve)"
+UA = "Mozilla/5.0 (invest-tracking)"
 TZ: dt.timezone | None = None  # set by load_config from utc_offset_hours
 
 
@@ -753,7 +753,7 @@ def cmd_decisions(args, cfg) -> int:
 
 
 def cmd_config(args, cfg) -> int:
-    emit({"INVEST_EVOLVE_HOME": str(HOME), **cfg, "user_files": {
+    emit({"INVEST_TRACKING_HOME": str(HOME), **cfg, "user_files": {
         # Written by the skills as they learn; read on every run. Missing files are fine.
         "lessons": str(HOME / "lessons.md"),
         "principles_override": str(HOME / "principles.md"),

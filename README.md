@@ -1,10 +1,10 @@
-# invest-evolve
+# invest-tracking
 
 [繁體中文](README.zh-TW.md)
 
 Write down what the investment shows you follow actually said, check each call when it comes due, and see who was right, including you. A Claude Code plugin: three skills and one small command-line tool.
 
-Most of us listen to hours of market commentary and remember only the calls that worked. invest-evolve keeps two plain files instead:
+Most of us listen to hours of market commentary and remember only the calls that worked. invest-tracking keeps two plain files instead:
 
 - a **views tracker**: each checkable call a source makes, with the date and the data that will settle it. When the date arrives the outcome is filled in, with its evidence.
 - a **trade journal**: each of your own trades, with your reason, the sources you leaned on, and what would prove you wrong. It is reviewed when its date arrives.
@@ -24,25 +24,25 @@ From those two files comes a scorecard per source and per kind of call:
 No install, no transcription, Python 3.9+ only:
 
 ```bash
-git clone https://github.com/byby325/invest-evolve && cd invest-evolve
+git clone https://github.com/byby325/invest-tracking && cd invest-tracking
 ```
 
 ```bash
-INVEST_EVOLVE_HOME=examples/demo-home python3 scripts/invest.py ledger scorecard
+INVEST_TRACKING_HOME=examples/demo-home python3 scripts/invest.py ledger scorecard
 ```
 
 ```bash
-INVEST_EVOLVE_HOME=examples/demo-home python3 scripts/invest.py ledger due --today 2027-01-05
+INVEST_TRACKING_HOME=examples/demo-home python3 scripts/invest.py ledger due --today 2027-01-05
 ```
 
 ## Install as a Claude Code plugin
 
 ```bash
-claude plugin marketplace add byby325/invest-evolve
+claude plugin marketplace add byby325/invest-tracking
 ```
 
 ```bash
-claude plugin install invest-evolve@invest-evolve
+claude plugin install invest-tracking@invest-tracking
 ```
 
 Then tell Claude which shows you follow ("add this podcast as a source: …"). No sources are built in.
@@ -55,7 +55,7 @@ Then tell Claude which shows you follow ("add this podcast as a source: …"). N
 
 ## Sources
 
-A source is a config entry in `~/.invest-evolve/config.json` (see [`config.example.json`](config.example.json)):
+A source is a config entry in `~/.invest-tracking/config.json` (see [`config.example.json`](config.example.json)):
 
 - **Podcast**: any RSS feed.
 - **YouTube channel**: the channel's `videos.xml` feed; audio comes through [yt-dlp](https://github.com/yt-dlp/yt-dlp).
@@ -83,7 +83,7 @@ The `mlx` path is what the author runs daily. The `openai` path is covered by te
 The trade journal reads trades through a command you configure; the tool never writes to a brokerage account. The simplest setup is a CSV export:
 
 ```json
-"trades_cmd": "python3 ~/path/to/invest-evolve/scripts/csv_adapter.py trades ~/trades.csv"
+"trades_cmd": "python3 ~/path/to/invest-tracking/scripts/csv_adapter.py trades ~/trades.csv"
 ```
 
 Columns: `date, symbol, action, quantity, price` (optional `id, name, market`). Any script that prints `{"trades": [...]}` works the same way; `holdings_cmd` is the equivalent for current positions.
@@ -108,7 +108,7 @@ Exit code 3: a transcript failed its quality check. Exit code 4: a feed failed (
 
 ## Where things live
 
-Everything personal stays in `~/.invest-evolve/` (or `$INVEST_EVOLVE_HOME`), outside the plugin, so a plugin update never touches it:
+Everything personal stays in `~/.invest-tracking/` (or `$INVEST_TRACKING_HOME`), outside the plugin, so a plugin update never touches it:
 
 | what | file |
 |---|---|

@@ -118,7 +118,7 @@ class E2E(unittest.TestCase):
         self.tmp.cleanup()
 
     def run_cli(self, *args, env_extra=None, expect=0):
-        env = dict(os.environ, INVEST_EVOLVE_HOME=str(self.home), **(env_extra or {}))
+        env = dict(os.environ, INVEST_TRACKING_HOME=str(self.home), **(env_extra or {}))
         p = subprocess.run(PY + [str(CLI), *args], env=env, capture_output=True, text=True)
         self.assertEqual(p.returncode, expect, f"exit {p.returncode}\nstdout:{p.stdout}\nstderr:{p.stderr}")
         return json.loads(p.stdout) if p.stdout.strip().startswith("{") else p
@@ -331,7 +331,7 @@ class LiveSmoke(unittest.TestCase):
     def run_cli(self, *args):
         with tempfile.TemporaryDirectory() as d:
             Path(d, "config.json").write_text('{"presets": ["tw"]}', encoding="utf-8")
-            p = subprocess.run(PY + [str(CLI), *args], env=dict(os.environ, INVEST_EVOLVE_HOME=d),
+            p = subprocess.run(PY + [str(CLI), *args], env=dict(os.environ, INVEST_TRACKING_HOME=d),
                                capture_output=True, text=True, timeout=180)
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
             return json.loads(p.stdout)
