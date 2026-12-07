@@ -1,0 +1,6 @@
+# Fed to whisper as --initial-prompt. Traditional Chinese wording here also nudges the
+# output to Traditional characters. Add names that whisper keeps mishearing.
+歡迎收聽股癌，我是謝孟恭。肖楠資本。台積電、聯發科、鴻海、廣達、緯創、日月光、欣興、南電、景碩、
+輝達、黃仁勳、超微、博通、美光、海力士、三星、甲骨文、微軟、谷歌、亞馬遜、特斯拉、
+載板、被動元件、功率元件、矽光子、CPO、HBM、DRAM、NAND、CoWoS、ASIC、GPU、資料中心、
+櫃買指數、加權指數、均線、季線、停損、減資、融資、外資、投信、聯準會、降息、殖利率、財測、法說會。

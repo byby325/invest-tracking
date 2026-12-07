@@ -1,0 +1,5 @@
+# Fed to whisper as --initial-prompt. Traditional Chinese wording here also nudges the
+# output to Traditional characters. Add names that whisper keeps mishearing.
+財經節目，繁體中文逐字稿。台積電、聯發科、鴻海、廣達、輝達、黃仁勳、超微、博通、美光、甲骨文、微軟、谷歌、亞馬遜、特斯拉、波克夏、巴菲特、
+資本支出、自由現金流、本益比、殖利率、財測、法說會、聯準會、降息、美債、美元指數、ETF、0050、加權指數、櫃買指數、
+CoWoS、HBM、DRAM、ASIC、GPU、資料中心、資產配置、停損、融資、外資、投信。

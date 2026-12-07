@@ -1,0 +1,8 @@
+{
+  "name": "invest-evolve",
+  "description": "Track investment sources' calls, score them when due, and journal your own trades.",
+  "owner": { "name": "Dilly Chen" },
+  "plugins": [
+    { "name": "invest-evolve", "source": "./", "description": "Collect and digest investment sources, score their calls over time, review your own trades." }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "description": "Taiwan-market shows in Mandarin. Feeds are the shows' own public RSS / YouTube / Telegram pages.",
+  "defaults": { "language": "zh", "utc_offset_hours": 8 },
+  "sources": {
+    "hermit": {
+      "name": "股市隱者", "role": "foundation", "kind": "podcast",
+      "feed": "https://feeds.soundon.fm/podcasts/eb9e90a8-a889-425b-8855-4cf8cdf92c73.xml",
+      "id_pattern": "EP\\s?(\\d{1,4})\\b", "auto_transcribe": true
+    },
+    "gooaye": {
+      "name": "股癌", "role": "view", "kind": "podcast",
+      "feed": "https://feeds.soundon.fm/podcasts/954689a5-3096-43a4-a80b-7810b219cef3.xml",
+      "id_pattern": "EP\\s?(\\d{1,4})\\b", "auto_transcribe": true,
+      "telegram": "https://t.me/s/Gooaye"
+    },
+    "cbdog": {
+      "name": "財報狗", "role": "view", "kind": "podcast",
+      "feed": "https://feed.firstory.me/rss/user/clcftm46z000201z45w1c47fi",
+      "id_pattern": "^(\\d{1,4})\\.", "auto_transcribe": true
+    },
+    "yu": {
+      "name": "游庭皓的財經皓角", "role": "view", "kind": "podcast",
+      "feed": "https://feeds.soundcloud.com/users/soundcloud:users:735679489/sounds.rss",
+      "id_pattern": null, "auto_transcribe": false
+    },
+    "lei": {
+      "name": "LEI 老雷", "role": "view", "kind": "youtube",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZyTcQHJGKkGeotf0vWA7Rg",
+      "auto_transcribe": true
+    }
+  }
+}

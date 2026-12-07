@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Sample</title>
+<item><title><![CDATA[EP999 | sample title]]></title><description><![CDATA[sample <b>notes</b>]]></description>
+<guid isPermaLink="false">g-999</guid><pubDate>Tue, 01 Dec 2026 20:00:00 GMT</pubDate>
+<enclosure url="https://example.com/ep999.mp3" length="1" type="audio/mpeg"/></item>
+<item><title><![CDATA[Special: no number]]></title><guid>g-x</guid><pubDate>Mon, 30 Nov 2026 07:00:00 GMT</pubDate></item>
+</channel></rss>

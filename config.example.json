@@ -1,0 +1,27 @@
+{
+  "presets": ["tw"],
+  "language": "en",
+  "utc_offset_hours": -5,
+  "transcripts_dir": "~/.invest-evolve/transcripts",
+  "work_dir": "~/.invest-evolve/work",
+  "views_dir": "~/.invest-evolve/views",
+  "whisper_flavor": "mlx",
+  "whisper_cmd": ["mlx_whisper"],
+  "whisper_model": "mlx-community/whisper-large-v3-turbo",
+  "ytdlp_cmd": ["yt-dlp"],
+  "holdings_cmd": "python3 ~/path/to/invest-evolve/scripts/csv_adapter.py holdings ~/holdings.csv",
+  "trades_cmd": "python3 ~/path/to/invest-evolve/scripts/csv_adapter.py trades ~/trades.csv",
+  "sources": {
+    "my-show": {
+      "name": "Show name", "role": "foundation", "kind": "podcast",
+      "feed": "https://example.com/rss.xml", "id_pattern": "EP\\s?(\\d{1,4})\\b", "auto_transcribe": true
+    },
+    "my-channel": {
+      "name": "Channel name", "role": "view", "kind": "youtube",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID", "auto_transcribe": false,
+      "telegram": "https://t.me/s/channel_name"
+    },
+    "yu": { "auto_transcribe": true },
+    "lei": null
+  }
+}

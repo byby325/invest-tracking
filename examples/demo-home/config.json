@@ -1,0 +1,8 @@
+{
+  "sources": {
+    "harbor": { "name": "Harbor Macro Weekly (fictional)", "role": "foundation", "kind": "podcast" },
+    "chipchat": { "name": "Chip Chat (fictional)", "role": "view", "kind": "podcast" },
+    "moonshot": { "name": "Moonshot Daily (fictional)", "role": "view", "kind": "youtube" }
+  },
+  "trades_cmd": "python3 scripts/csv_adapter.py trades examples/trades.csv"
+}

@@ -1,0 +1,15 @@
+# Raw episode audio, transcripts and post text are copyrighted: they stay on the machine.
+*.mp3
+*.srt
+*.vtt
+*.tsv
+data/
+work/
+transcripts/
+__pycache__/
+*.pyc
+.DS_Store
+!presets/*/asr-corrections.tsv
+# Written when the demo commands are run
+examples/demo-home/state.json
+examples/demo-home/views/decisions.jsonl
